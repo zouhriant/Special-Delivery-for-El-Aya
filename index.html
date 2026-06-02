@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Abang & Aya 🤍</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Playfair+Display:wght@600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:Poppins,sans-serif;background:#FFF8F0;color:#5b4636;display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px}
+.card{max-width:850px;width:100%;background:white;border-radius:24px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+h1,h2{text-align:center;font-family:'Playfair Display',serif}
+.center{text-align:center}
+.hidden{display:none}
+button{background:#C9A27E;color:white;border:none;padding:12px 20px;border-radius:12px;cursor:pointer}
+#letter{white-space:pre-wrap;line-height:1.9}
+canvas{border:2px dashed #C9A27E;border-radius:20px;touch-action:none;background:#fffdf9;display:block;margin:auto}
+input{padding:10px;border-radius:10px;border:1px solid #ccc}
+.glow{animation:glow 2s infinite}
+@keyframes glow{50%{transform:scale(1.05)}}
+</style>
+</head>
+<body>
+<div class="card">
+
+<div id="intro">
+<h1>Untuk Abang dan Aya 🤍</h1>
+<p class="center">
+sebelum membuka surat dari papah dan mamah,<br>
+ada satu hal kecil yang harus kalian lakukan dulu.<br><br>
+gambar angka yang paling spesial untuk kalian berdua. ✨
+</p>
+<canvas id="traceCanvas" width="300" height="400"></canvas>
+<p class="center">ikuti garis putus-putus angka 3 dengan jari atau mouse.</p>
+<p id="traceMsg" class="center"></p>
+</div>
+
+<div id="envelope" class="hidden center">
+<h2>03. 🤍</h2>
+<p>
+angka sederhana,<br>
+tapi menjadi awal dari banyak cerita yang kalian miliki hari ini.
+</p>
+<p>terima kasih sudah menjaga angka ini sampai sejauh ini. 🌻</p>
+<button onclick="openLetter()">Buka Surat ✉️</button>
+</div>
+
+<div id="letterSection" class="hidden">
+<h1>Surat dari Papah & Mamah</h1>
+<div id="letter"></div>
+<p id="done" class="hidden center">surat selesai dibaca 🤍</p>
+<div class="center">
+<button id="giftBtn" class="hidden glow" onclick="showPass()">🎁 Unlock Gift</button>
+</div>
+</div>
+
+<div id="passSection" class="hidden center">
+<p>Masukkan password untuk membuka hadiah.</p>
+<p><b>Clue:</b> menu mbg keluarga kita sehari hari adalah?</p>
+<input id="pass">
+<button onclick="checkPass()">Buka</button>
+<p id="passMsg"></p>
+</div>
+
+<div id="giftSection" class="hidden center">
+<h2>🌻</h2>
+<p>untuk abang dan aya,<br><br>
+terima kasih sudah sampai sejauh ini bersama.<br>
+semoga setiap kenangan yang kalian buat hari ini akan menjadi cerita indah yang bisa kalian kenang nanti.<br><br>
+dengan sayang,<br>papah & mamah 🤍</p>
+<a href="https://drive.google.com/drive/folders/12Gg72c6boxMzNhM-g538-0vsmPGWe6uz?usp=sharing" target="_blank">
+<button>Buka Hadiah ✨</button>
+</a>
+</div>
+
+</div>
+
+<script>
+const canvas=document.getElementById('traceCanvas');
+const ctx=canvas.getContext('2d');
+
+ctx.strokeStyle='#e3c9ad';
+ctx.lineWidth=18;
+ctx.setLineDash([12,12]);
+ctx.beginPath();
+ctx.arc(150,110,70,Math.PI*1.6,Math.PI*0.4,false);
+ctx.arc(150,285,70,Math.PI*1.6,Math.PI*0.4,false);
+ctx.stroke();
+
+let drawing=false;
+let progress=0;
+
+function success(){
+ document.getElementById('traceMsg').innerHTML='yay! angka 3 berhasil dibuat ✨';
+ setTimeout(()=>{
+   document.getElementById('intro').classList.add('hidden');
+   document.getElementById('envelope').classList.remove('hidden');
+ },1200);
+}
+
+function draw(e){
+ if(!drawing)return;
+ progress++;
+ ctx.setLineDash([]);
+ ctx.strokeStyle='#C9A27E';
+ ctx.lineWidth=10;
+
+ const rect=canvas.getBoundingClientRect();
+ const x=(e.touches?e.touches[0].clientX:e.clientX)-rect.left;
+ const y=(e.touches?e.touches[0].clientY:e.clientY)-rect.top;
+
+ ctx.lineTo(x,y);
+ ctx.stroke();
+
+ if(progress>180){ success(); }
+}
+
+canvas.addEventListener('mousedown',e=>{
+ drawing=true;
+ ctx.beginPath();
+ ctx.moveTo(e.offsetX,e.offsetY);
+});
+canvas.addEventListener('mousemove',draw);
+window.addEventListener('mouseup',()=>drawing=false);
+
+canvas.addEventListener('touchstart',e=>{
+ drawing=true;
+ const r=canvas.getBoundingClientRect();
+ ctx.beginPath();
+ ctx.moveTo(e.touches[0].clientX-r.left,e.touches[0].clientY-r.top);
+});
+canvas.addEventListener('touchmove',draw);
+canvas.addEventListener('touchend',()=>drawing=false);
+
+const text=`halo abang dan aya. 🤍
+
+happy monthsary, anak-anak papah dan mamah.
+
+gak kerasa ya, waktu berjalan secepat itu. rasanya baru kemarin papah sama mamah dengar cerita-cerita awal kalian, eh sekarang sudah sampai sejauh ini. mungkin buat orang lain ini cuma bertambah satu bulan lagi, tapi papah dan mamah tahu setiap bulan yang dilewati bersama selalu punya cerita, usaha, tawa, dan pelajaran yang gak semua orang lihat.
+
+papah sama mamah cuma mau bilang kalau kami senang melihat kalian berdua. senang karena abang punya seseorang yang bisa menemani hari-harinya, dan senang karena aya hadir sebagai sosok yang membawa banyak warna, perhatian, dan kebahagiaan dalam hidup abang. di sisi lain, papah mamah juga berharap abang bisa menjadi seseorang yang membuat aya merasa aman, dihargai, dan dicintai dengan baik.
+
+hubungan itu gak selalu tentang hari-hari yang manis. kadang ada capeknya, ada salah pahamnya, ada hari ketika suasana hati sedang tidak baik. tapi justru di situ letak indahnya. karena memilih satu sama lain di saat semuanya mudah memang menyenangkan, tapi tetap memilih satu sama lain di saat keadaan sedang tidak sempurna adalah sesuatu yang jauh lebih berharga.
+
+papah mamah berharap kalian tetap jadi tempat pulang yang nyaman untuk satu sama lain. tetap jadi orang pertama yang ingin dicari saat ada kabar baik, dan tetap jadi orang yang ingin digenggam tangannya saat hari terasa berat. jangan bosan untuk saling mendengarkan, jangan gengsi untuk minta maaf, dan jangan lupa mengucapkan terima kasih bahkan untuk hal-hal kecil yang mungkin terlihat sepele.
+
+kadang hubungan bertahan bukan karena hal-hal besar, tapi karena perhatian kecil yang dilakukan berulang kali. pesan "udah makan belum?", kabar sebelum tidur, mengingat hal-hal yang disukai pasangan, atau sekadar meluangkan waktu di tengah kesibukan. hal-hal sederhana seperti itu sering kali yang membuat seseorang merasa dicintai.
+
+papah mamah juga berharap kalian tetap tumbuh sebagai diri sendiri tanpa harus kehilangan satu sama lain. dukung mimpi masing-masing, rayakan setiap pencapaian sekecil apa pun, dan jangan pernah berhenti bangga pada orang yang ada di samping kalian hari ini.
+
+terima kasih ya, karena sudah saling menjaga sampai sejauh ini. terima kasih karena sudah memilih untuk tetap bertahan, belajar, dan tumbuh bersama. mungkin perjalanan kalian masih panjang, tapi semoga langkah-langkah yang akan datang dipenuhi lebih banyak tawa daripada air mata, lebih banyak cerita bahagia daripada kekhawatiran, dan lebih banyak alasan untuk tetap bersyukur karena memiliki satu sama lain.
+
+selamat monthsary untuk abang dan aya. 🌻
+
+semoga hubungan kalian selalu diberi kebahagiaan, kesehatan, kesabaran, dan banyak momen indah yang nantinya bisa dikenang sambil tersenyum.
+
+papah sama mamah sayang kalian berdua, dan kami selalu mendoakan yang terbaik untuk hubungan ini.
+
+peluk hangat dari papah dan mamah. 🤍✨`;
+
+function openLetter(){
+ document.getElementById('envelope').classList.add('hidden');
+ document.getElementById('letterSection').classList.remove('hidden');
+ let i=0;
+ let timer=setInterval(()=>{
+  document.getElementById('letter').textContent+=text.charAt(i);
+  i++;
+  if(i>=text.length){
+   clearInterval(timer);
+   done.classList.remove('hidden');
+   giftBtn.classList.remove('hidden');
+  }
+ },18);
+}
+
+function showPass(){passSection.classList.remove('hidden');}
+
+function checkPass(){
+ const v=pass.value.trim().toLowerCase();
+ if(v==='kecubung'){
+   passMsg.innerHTML='yay! password benar 🤍';
+   giftSection.classList.remove('hidden');
+ }else{
+   passMsg.innerHTML='salah nih 😼<br>masa gatau? menu mbg kita kan kecu......';
+ }
+}
+</script>
+</body>
+</html>
